@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FoodVibe 全国高性价比美食与旅行灵感</title>
+    <meta
+      name="description"
+      content="FoodVibe 是一个年轻化的美食和旅行地点分享网站，聚合高性价比餐馆、景点与避雷提醒。"
+    />
+    <meta property="og:title" content="FoodVibe 全国高性价比美食与旅行灵感" />
+    <meta
+      property="og:description"
+      content="发现全国高性价比美食、旅行景点、避雷提醒和真实来源线索。"
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="#">
+          <span class="brand-mark">F</span>
+          <span>FoodVibe</span>
+        </a>
+        <div class="nav-links">
+          <a href="#daily">每日推荐</a>
+          <a href="#places">发现地点</a>
+          <a href="#admin">管理后台</a>
+          <a href="#submit">分享地点</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">全国可用 · 美食餐馆 · 旅行景点 · 避雷信息</p>
+          <h1>用真实分享，找到更值得去的地方。</h1>
+          <p class="hero-text">
+            FoodVibe 先从人工精选和社区投稿开始，记录高性价比餐馆、城市玩法、避雷提醒和来源线索。
+            后续再逐步加入公开信息聚合、审核后台和推荐评分。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#places">开始探索</a>
+            <a class="button secondary" href="#submit">提交推荐</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="hero-card-top">
+            <span>今日榜单</span>
+            <strong>Hot 5</strong>
+          </div>
+          <div id="hero-list" class="hero-list"></div>
+        </aside>
+      </section>
+
+      <section id="daily" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Daily Picks</p>
+          <h2>今日高性价比推荐</h2>
+          <p>先用可解释规则排序：热度、价格、口碑、新鲜度和避雷风险。</p>
+        </div>
+        <div id="daily-grid" class="daily-grid"></div>
+      </section>
+
+      <section id="places" class="section surface">
+        <div class="section-heading">
+          <p class="eyebrow">Explore</p>
+          <h2>全国地点库</h2>
+          <p>第一版支持全国城市筛选，点击卡片可查看详情、来源和避雷信息。</p>
+        </div>
+
+        <div class="filters" aria-label="地点筛选">
+          <label>
+            城市
+            <select id="city-filter">
+              <option value="all">全国</option>
+            </select>
+          </label>
+          <label>
+            类型
+            <select id="type-filter">
+              <option value="all">全部</option>
+              <option value="food">美食</option>
+              <option value="travel">景点</option>
+            </select>
+          </label>
+          <label>
+            关键词
+            <input id="search-input" type="search" placeholder="火锅、咖啡、古镇、夜景..." />
+          </label>
+        </div>
+
+        <div id="places-grid" class="places-grid"></div>
+      </section>
+
+      <section id="admin" class="section admin-section">
+        <div class="section-heading">
+          <p class="eyebrow">Admin Prototype</p>
+          <h2>后台管理原型</h2>
+          <p>这是前端原型版后台，先跑通审核、上下架、置顶和数据质量管理思路。</p>
+        </div>
+        <div class="admin-toolbar">
+          <button class="button primary" id="export-json" type="button">导出 JSON</button>
+          <label class="button secondary import-button">
+            导入 JSON
+            <input id="import-json" type="file" accept="application/json,.json" />
+          </label>
+          <button class="button secondary" id="reset-data" type="button">恢复种子数据</button>
+        </div>
+        <div id="admin-grid" class="admin-grid"></div>
+      </section>
+
+      <section id="submit" class="section submit-section">
+        <div class="submit-card">
+          <div>
+            <p class="eyebrow">Community</p>
+            <h2>分享你觉得值得去的地方</h2>
+            <p>
+              先做前端表单原型。正式版会接入数据库、审核后台和来源链接管理，避免垃圾内容和搬运风险。
+            </p>
+          </div>
+          <form id="submit-form" class="submit-form">
+            <input name="name" required placeholder="地点名称" />
+            <input name="city" required placeholder="城市，例如 成都" />
+            <select name="type" required>
+              <option value="">选择类型</option>
+              <option value="food">美食餐馆</option>
+              <option value="travel">旅游景点</option>
+            </select>
+            <input name="price" required placeholder="人均/预算，例如 ¥45" />
+            <input name="address" placeholder="地址或区域，例如 春熙路附近" />
+            <input name="sourceUrl" placeholder="来源链接，可选" />
+            <textarea name="reason" required placeholder="推荐理由或避雷提醒"></textarea>
+            <button class="button primary" type="submit">提交到后台待审核</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="place-dialog" class="place-dialog">
+      <button class="dialog-close" type="button" aria-label="关闭详情">×</button>
+      <div id="dialog-content"></div>
+    </dialog>
+
+    <dialog id="edit-dialog" class="place-dialog edit-dialog">
+      <button class="dialog-close edit-close" type="button" aria-label="关闭编辑">×</button>
+      <form id="edit-form" class="edit-form"></form>
+    </dialog>
+
+    <footer class="footer">
+      <span>FoodVibe MVP</span>
+      <span>先验证内容价值，再扩展采集、后台和推荐系统。</span>
+    </footer>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

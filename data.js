@@ -1,0 +1,141 @@
+const initialPlaces = [
+  {
+    id: 1,
+    name: "巷口豆花火锅",
+    city: "成都",
+    type: "food",
+    status: "published",
+    featured: true,
+    emoji: "🍲",
+    price: "¥68",
+    address: "成都市锦江区春熙路附近",
+    heat: 92,
+    value: 95,
+    risk: 8,
+    freshness: 88,
+    source: "人工精选 · 后续可接来源链接",
+    sourceUrl: "",
+    description: "社区氛围很强的小店，锅底香但不重油，适合两三个人拼菜。",
+    avoid: "饭点需要排队，建议 17:30 前到店。",
+    tags: ["本地人推荐", "排队可控", "辣度友好"],
+  },
+  {
+    id: 2,
+    name: "西湖清晨路线",
+    city: "杭州",
+    type: "travel",
+    status: "published",
+    featured: false,
+    emoji: "🌿",
+    price: "免费",
+    address: "杭州市西湖区断桥至曲院风荷",
+    heat: 86,
+    value: 98,
+    risk: 12,
+    freshness: 82,
+    source: "人工精选 · 后续可接 B 站攻略链接",
+    sourceUrl: "",
+    description: "避开中午人流，从断桥走到曲院风荷，适合第一次来杭州的人。",
+    avoid: "节假日人流会显著增加，建议早上 7 点前开始。",
+    tags: ["免费", "拍照", "早起友好"],
+  },
+  {
+    id: 3,
+    name: "老城牛肉粉",
+    city: "贵阳",
+    type: "food",
+    status: "published",
+    featured: true,
+    emoji: "🍜",
+    price: "¥18",
+    address: "贵阳市云岩区老城片区",
+    heat: 80,
+    value: 99,
+    risk: 6,
+    freshness: 76,
+    source: "人工精选 · 可添加小红书/地图来源",
+    sourceUrl: "",
+    description: "价格低、出餐快，酸粉和牛肉汤都稳，适合早餐或赶路前吃。",
+    avoid: "口味偏本地，不能吃酸辣的人需要提前说明。",
+    tags: ["超高性价比", "早餐", "本地口味"],
+  },
+  {
+    id: 4,
+    name: "外滩夜景散步线",
+    city: "上海",
+    type: "travel",
+    status: "published",
+    featured: true,
+    emoji: "🌃",
+    price: "免费",
+    address: "上海市黄浦区外滩",
+    heat: 96,
+    value: 90,
+    risk: 22,
+    freshness: 84,
+    source: "人工精选 · 后续可接多平台热度",
+    sourceUrl: "",
+    description: "经典但仍然值得去，建议工作日晚上，避开节假日高峰。",
+    avoid: "热门节假日不推荐专程前往，拥挤会明显影响体验。",
+    tags: ["夜景", "免费", "人流较大"],
+  },
+  {
+    id: 5,
+    name: "海珠小馆早茶",
+    city: "广州",
+    type: "food",
+    status: "published",
+    featured: false,
+    emoji: "🥟",
+    price: "¥55",
+    address: "广州市海珠区江南西附近",
+    heat: 88,
+    value: 91,
+    risk: 10,
+    freshness: 90,
+    source: "人工精选 · 可添加抖音探店链接",
+    sourceUrl: "",
+    description: "点心出品稳定，价格比热门商圈更友好，适合两人以上慢慢吃。",
+    avoid: "单人用餐可选品类有限，建议两人以上。",
+    tags: ["早茶", "家庭友好", "性价比"],
+  },
+  {
+    id: 6,
+    name: "鼓浪屿错峰半日",
+    city: "厦门",
+    type: "travel",
+    status: "draft",
+    featured: false,
+    emoji: "🏝️",
+    price: "¥35船票起",
+    address: "厦门市思明区鼓浪屿",
+    heat: 89,
+    value: 78,
+    risk: 28,
+    freshness: 75,
+    source: "人工精选 · 后续需补充避雷来源",
+    sourceUrl: "",
+    description: "适合错峰去，主街商业化明显，建议往内巷走，体验会好很多。",
+    avoid: "不要只逛主商业街，否则体验容易偏普通。",
+    tags: ["错峰", "拍照", "商业化提醒"],
+  },
+];
+
+const scorePlace = (place) =>
+  Math.round(place.heat * 0.28 + place.value * 0.38 + place.freshness * 0.22 - place.risk * 0.12);
+
+const typeLabel = (type) => (type === "food" ? "美食" : "景点");
+const statusLabel = (status) => (status === "published" ? "已上架" : "待审核");
+
+const getStoredPlaces = () => {
+  try {
+    const stored = localStorage.getItem("foodvibe_places");
+    return stored ? JSON.parse(stored) : initialPlaces;
+  } catch {
+    return initialPlaces;
+  }
+};
+
+const savePlaces = (places) => {
+  localStorage.setItem("foodvibe_places", JSON.stringify(places));
+};
